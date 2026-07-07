@@ -1,0 +1,1560 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নবোদয় | Analytical Digital News Media</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #f21f2f;
+      --red-dark: #c91422;
+      --dark: #121826;
+      --text: #111111;
+      --muted: #616b7a;
+      --line: #e5e7eb;
+      --soft: #f6f7fb;
+      --card: #ffffff;
+      --shadow: 0 12px 35px rgba(15, 23, 42, .10);
+      --radius: 16px;
+      --container: 1180px;
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: #334155;
+      --soft: #0f172a;
+      --card: #111827;
+      --dark: #020617;
+      background: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif Bengali", serif;
+      color: var(--text);
+      background: #fff;
+      font-size: calc(16px * var(--font-scale));
+      overflow-x: hidden;
+    }
+
+    [data-theme="dark"] body,
+    body.dark-body {
+      background: #020617;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .top-space {
+      height: 16px;
+    }
+
+    .nav-shell {
+      max-width: 1530px;
+      margin: 0 auto;
+      padding: 0 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 1050;
+    }
+
+    .main-nav {
+      height: 70px;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(14px);
+      border: 1px solid #dfe5ee;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .11);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 24px;
+    }
+
+    [data-theme="dark"] .main-nav {
+      background: rgba(15, 23, 42, .92);
+      border-color: #334155;
+    }
+
+    .nav-left,
+    .nav-center,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      transition: .25s;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+      color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    [data-theme="dark"] .icon-btn:hover {
+      background: #1e293b;
+    }
+
+    .nav-link-custom {
+      font-size: .93rem;
+      font-weight: 800;
+      color: var(--text);
+      transition: .25s;
+      white-space: nowrap;
+    }
+
+    .nav-link-custom:hover {
+      color: var(--red);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.85rem;
+      letter-spacing: -1px;
+    }
+
+    .brand-n {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #111, #111 50%, var(--red) 51%);
+      color: #fff;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .subscribe-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: .86rem;
+      box-shadow: 0 8px 20px rgba(242, 31, 47, .25);
+      transition: .25s;
+      white-space: nowrap;
+    }
+
+    .subscribe-btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ================= TICKER ================= */
+    .ticker-wrap {
+      margin-top: 28px;
+    }
+
+    .ticker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15,23,42,.05);
+    }
+
+    .ticker-label {
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      padding: 11px 18px;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ticker:hover .ticker-content {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ================= HERO ================= */
+    .hero-section {
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .hero-box {
+      max-width: 1180px;
+      height: 500px;
+      margin: 0 auto;
+      border-radius: 11px;
+      overflow: hidden;
+      position: relative;
+      background: #7a3e3e;
+    }
+
+    .map-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 55%, rgba(255, 255, 255, .18), transparent 24%),
+        linear-gradient(90deg, rgba(70,0,0,.12), rgba(70,0,0,.16));
+    }
+
+    .hero-caption {
+      width: calc(100% - 96px);
+      max-width: 1090px;
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.84);
+      backdrop-filter: blur(13px);
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 14px;
+      padding: 20px 22px 18px;
+      box-shadow: 0 16px 35px rgba(15,23,42,.14);
+      z-index: 5;
+    }
+
+    [data-theme="dark"] .hero-caption {
+      background: rgba(17,24,39,.86);
+      border-color: rgba(255,255,255,.08);
+    }
+
+    .category-mini {
+      font-size: .80rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    [data-theme="dark"] .category-mini {
+      color: #cbd5e1;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      line-height: 1.35;
+      font-weight: 900;
+      margin: 0 0 7px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: .92rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 4;
+    }
+
+    .hero-action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,.86);
+      color: #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .25s;
+    }
+
+    .hero-action-btn:hover {
+      background: var(--red);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    /* ================= CARDS ================= */
+    .after-hero {
+      margin-top: 118px;
+    }
+
+    .top-grid {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    .news-card {
+      display: block;
+      height: 100%;
+      transition: .28s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .thumb {
+      height: 156px;
+      border-radius: 13px;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.22), transparent 48%);
+      opacity: 0;
+      transition: .25s;
+    }
+
+    .news-card:hover .thumb::after {
+      opacity: 1;
+    }
+
+    .card-title-sm {
+      font-size: 1rem;
+      line-height: 1.35;
+      font-weight: 900;
+      margin: 10px 0 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .section-block {
+      margin-top: 48px;
+    }
+
+    .section-title {
+      font-size: 1.72rem;
+      font-weight: 900;
+      margin-bottom: 24px;
+      letter-spacing: -.5px;
+    }
+
+    .three-col-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .column-section-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .lead-card {
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .lead-thumb {
+      height: 215px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      transition: .3s;
+    }
+
+    .lead-card:hover .lead-thumb {
+      filter: saturate(1.15);
+      transform: translateY(-3px);
+    }
+
+    .lead-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.42;
+      margin: 13px 0 9px;
+    }
+
+    .lead-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .small-list {
+      margin-top: 10px;
+    }
+
+    .small-item {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .small-thumb {
+      height: 58px;
+      border-radius: 8px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .small-title {
+      font-size: .88rem;
+      line-height: 1.35;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .wide-card {
+      display: block;
+    }
+
+    .wide-thumb {
+      height: 220px;
+      border-radius: 13px;
+      background-size: cover;
+      background-position: center;
+      transition: .3s;
+    }
+
+    .wide-card:hover .wide-thumb {
+      transform: translateY(-4px);
+      filter: contrast(1.05);
+    }
+
+    .wide-title {
+      font-size: 1.14rem;
+      font-weight: 900;
+      margin: 13px 0 8px;
+      line-height: 1.42;
+    }
+
+    .wide-desc {
+      color: var(--muted);
+      font-size: .89rem;
+      line-height: 1.65;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .bookmark {
+      float: right;
+      width: 31px;
+      height: 31px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .25s;
+    }
+
+    .bookmark.active,
+    .bookmark:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* ================= RECENT ================= */
+    .recent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px 32px;
+    }
+
+    .recent-item {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .recent-thumb {
+      height: 56px;
+      border-radius: 8px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .recent-title {
+      font-size: .92rem;
+      line-height: 1.38;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    /* ================= FLOATING BAR ================= */
+    .float-bar {
+      position: fixed;
+      right: 20px;
+      top: 58%;
+      transform: translateY(-50%);
+      z-index: 1030;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .float-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(242,31,47,.28);
+      font-size: .86rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .25s;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.09);
+      background: var(--red-dark);
+    }
+
+    .float-btn.secondary {
+      background: #fb7185;
+    }
+
+    .float-btn.dark {
+      background: #111827;
+    }
+
+    /* ================= SIDE MENU ================= */
+    .offcanvas {
+      font-family: "Noto Serif Bengali", serif;
+    }
+
+    .side-menu {
+      background: #111827;
+      color: #fff;
+    }
+
+    .side-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .side-search {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .side-search::placeholder {
+      color: #9ca3af;
+    }
+
+    .side-menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+
+    .side-menu-list li a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 2px;
+      border-bottom: 1px dashed rgba(255,255,255,.12);
+      font-weight: 800;
+      color: #fff;
+      transition: .25s;
+    }
+
+    .side-menu-list li a:hover {
+      color: #fecdd3;
+      padding-left: 7px;
+    }
+
+    .side-badge {
+      font-size: .72rem;
+      background: rgba(242,31,47,.25);
+      color: #fecdd3;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* ================= SEARCH MODAL ================= */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2,6,23,.82);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 90px 20px 20px;
+    }
+
+    .search-overlay.show {
+      display: flex;
+    }
+
+    .search-panel {
+      width: min(760px, 100%);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      border-radius: 15px;
+      padding: 15px 18px;
+      font-size: 1.05rem;
+      outline: none;
+    }
+
+    .search-results {
+      margin-top: 16px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .search-result-item {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+      font-weight: 800;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      margin-top: 72px;
+      background: #131a26;
+      color: #fff;
+      padding: 62px 0 48px;
+      text-align: center;
+    }
+
+    .footer .brand-logo {
+      justify-content: center;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .footer-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .socials a {
+      width: 35px;
+      height: 35px;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: .25s;
+    }
+
+    .socials a:hover {
+      background: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .footer-line {
+      height: 1px;
+      background: rgba(255,255,255,.14);
+      margin: 0 auto 28px;
+      max-width: 1510px;
+    }
+
+    .footer p {
+      margin: 8px 0;
+      color: #e5e7eb;
+      font-weight: 700;
+    }
+
+    .copyright {
+      margin-top: 30px !important;
+      font-weight: 900 !important;
+    }
+
+    /* ================= ANIMATION ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: .65s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1200px) {
+      .hero-box {
+        height: 460px;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .main-nav {
+        grid-template-columns: auto 1fr auto;
+        padding: 0 16px;
+      }
+
+      .nav-center {
+        justify-content: center;
+      }
+
+      .nav-link-custom {
+        display: none;
+      }
+
+      .brand-logo {
+        font-size: 1.5rem;
+      }
+
+      .brand-n {
+        width: 36px;
+        height: 36px;
+        font-size: 1.35rem;
+      }
+
+      .hero-box {
+        height: 390px;
+      }
+
+      .hero-caption {
+        width: calc(100% - 34px);
+        bottom: -78px;
+      }
+
+      .after-hero {
+        margin-top: 135px;
+      }
+
+      .three-col-layout,
+      .recent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .float-bar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-section {
+        margin-top: 25px;
+      }
+
+      .hero-box {
+        height: 340px;
+      }
+
+      .hero-caption {
+        padding: 15px;
+      }
+
+      .hero-title {
+        font-size: 1.08rem;
+      }
+
+      .hero-desc {
+        font-size: .83rem;
+      }
+
+      .thumb {
+        height: 135px;
+      }
+
+      .wide-thumb,
+      .lead-thumb {
+        height: 190px;
+      }
+
+      .section-title,
+      .column-section-title {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .nav-shell {
+        top: 8px;
+      }
+
+      .main-nav {
+        height: 62px;
+        border-radius: 22px;
+      }
+
+      .subscribe-btn {
+        display: none;
+      }
+
+      .ticker {
+        border-radius: 14px;
+      }
+
+      .ticker-label {
+        padding: 10px 12px;
+      }
+
+      .hero-box {
+        height: 300px;
+      }
+
+      .hero-actions {
+        right: 12px;
+        top: 12px;
+      }
+
+      .hero-caption {
+        bottom: -95px;
+      }
+
+      .after-hero {
+        margin-top: 155px;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+
+  <div class="top-space"></div>
+
+  <!-- ================= SIDE MENU ================= -->
+  <div class="offcanvas offcanvas-start side-menu" tabindex="-1" id="sideMenu">
+    <div class="offcanvas-header">
+      <div class="side-logo">
+        <span class="brand-n">N</span>
+        <span>নবোদয়</span>
+      </div>
+      <button class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+      <input id="sideSearch" class="form-control side-search shadow-none" placeholder="মেনু খুঁজুন..." />
+
+      <ul class="side-menu-list" id="sideMenuList">
+        <li><a href="#top" data-bs-dismiss="offcanvas">প্রচ্ছদ <span class="side-badge">Home</span></a></li>
+        <li><a href="#geo" data-bs-dismiss="offcanvas">ভূরাজনীতি <span class="side-badge">০৬</span></a></li>
+        <li><a href="#alert" data-bs-dismiss="offcanvas">সতর্ককথন <span class="side-badge">০৫</span></a></li>
+        <li><a href="#follow" data-bs-dismiss="offcanvas">ফলোআপ <span class="side-badge">০৪</span></a></li>
+        <li><a href="#innovation" data-bs-dismiss="offcanvas">ইনোভেশন ৪.০ <span class="side-badge">নতুন</span></a></li>
+        <li><a href="#big" data-bs-dismiss="offcanvas">বড় খবর <span class="side-badge">Hot</span></a></li>
+        <li><a href="#sports" data-bs-dismiss="offcanvas">স্পোর্টেইনমেন্ট <span class="side-badge">খেলা</span></a></li>
+        <li><a href="#special" data-bs-dismiss="offcanvas">নবোদয় বিশেষ <span class="side-badge">বিশেষ</span></a></li>
+        <li><a href="#worldmedia" data-bs-dismiss="offcanvas">বিশ্ব মিডিয়ায় বাংলাদেশ <span class="side-badge">World</span></a></li>
+        <li><a href="#event" data-bs-dismiss="offcanvas">ঘটনা-অঘটন <span class="side-badge">Report</span></a></li>
+        <li><a href="#agri" data-bs-dismiss="offcanvas">কৃষি-বাণিজ্য <span class="side-badge">Biz</span></a></li>
+        <li><a href="#opinion" data-bs-dismiss="offcanvas">মুক্তচিন্তা <span class="side-badge">Opinion</span></a></li>
+        <li><a href="#fact" data-bs-dismiss="offcanvas">হাইফাই এন ফ্যাক্ট <span class="side-badge">Fact</span></a></li>
+        <li><a href="#feature" data-bs-dismiss="offcanvas">ফিচার <span class="side-badge">Feature</span></a></li>
+        <li><a href="#recent" data-bs-dismiss="offcanvas">সাম্প্রতিক <span class="side-badge">Latest</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= SEARCH OVERLAY ================= -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="m-0 fw-black">খবর খুঁজুন</h4>
+        <button class="icon-btn" id="closeSearch"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <input id="globalSearch" class="search-input" placeholder="শিরোনাম লিখুন..." autofocus />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING BAR ================= -->
+  <div class="float-bar">
+    <button class="float-btn secondary" id="fontPlus">A+</button>
+    <button class="float-btn secondary" id="fontMinus">A−</button>
+    <button class="float-btn" id="openSearchFloat"><i class="bi bi-search"></i></button>
+    <button class="float-btn" id="themeToggle"><i class="bi bi-moon-stars"></i></button>
+    <button class="float-btn" id="copyLink"><i class="bi bi-link-45deg"></i></button>
+    <button class="float-btn dark" id="goTop"><i class="bi bi-arrow-up"></i></button>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav-shell" id="top">
+    <nav class="main-nav">
+      <div class="nav-left">
+        <button class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#sideMenu">
+          <i class="bi bi-list"></i>
+        </button>
+        <a href="#top" class="icon-btn"><i class="bi bi-house-door"></i></a>
+        <a href="#geo" class="nav-link-custom ms-lg-5">ভূরাজনীতি</a>
+        <a href="#alert" class="nav-link-custom">সতর্ককথন</a>
+      </div>
+
+      <div class="nav-center">
+        <a href="#top" class="brand-logo">
+          <span class="brand-n">N</span>
+          <span>নবোদয়</span>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <a href="#follow" class="nav-link-custom">ফলোআপ</a>
+        <a href="#big" class="nav-link-custom">বড় খবর</a>
+        <button class="icon-btn" id="openSearch"><i class="bi bi-search"></i></button>
+        <button class="subscribe-btn">সাইন ইন করুন</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= TICKER ================= -->
+  <div class="page-container ticker-wrap reveal">
+    <div class="ticker">
+      <div class="ticker-label">ব্রেকিং</div>
+      <div class="ticker-track">
+        <div class="ticker-content">
+          রক্তক্ষয়ী পাহাড়ি সংঘাত: অধিগ্রহণ আর চাঁদার জালে বন্দি মানুষ &nbsp; • &nbsp;
+          বাংলাদেশ থেকে প্রতিবেশী দেশে আনলিমিটেড ইন্টারনেট দেবে স্টারলিংক &nbsp; • &nbsp;
+          বিশ্বের সবচেয়ে অদ্ভুত যত পেশা &nbsp; • &nbsp;
+          এআই এজেন্টের স্বাধীন হামলা, ডেটা ধ্বংস করে মুক্তিপণ দাবি
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <main>
+    <section class="hero-section reveal">
+      <div class="page-container">
+        <div class="hero-box">
+          <svg class="map-art" viewBox="0 0 1200 560" preserveAspectRatio="none">
+            <rect width="1200" height="560" fill="#7d4141"/>
+
+            <g opacity=".22">
+              <path d="M285 40l70 28 54-20 68 45-15 55 38 39-22 51 33 35-25 55 12 78-52 40-71-22-28 45-68-26-34-80-47-22 23-62-30-53 26-58-10-62 39-62z" fill="#b98680"/>
+              <path d="M360 75l65 24 44-19 58 34-16 49 32 31-16 48 24 42-24 49 8 64-52 33-54-18-24 34-57-18-24-61-37-18 19-52-22-44 20-48-8-48z" fill="#b98680"/>
+              <path d="M250 115h315M250 170h340M245 225h330M265 280h335M290 335h285M318 390h230" stroke="#915f5d" stroke-width="5"/>
+              <path d="M335 58v382M402 70v390M470 90v330M535 122v305" stroke="#915f5d" stroke-width="4"/>
+            </g>
+
+            <path d="M790 0l61 32 73-30 58 52-14 78 43 63-43 68 30 66-38 70 10 94-78 64-87-36-54-70 24-96-42-74 24-72-32-73 42-67z"
+                  fill="#bf1f2d" stroke="#e8d24e" stroke-width="8" stroke-linejoin="round"/>
+
+            <path d="M820 80c32 18 54 20 88 7 18 40 35 76 26 130 22 36 25 74 5 112 18 45 9 87-28 128-45-9-80-34-99-78 19-46 9-86-25-122 19-58 20-112 33-177z"
+                  fill="rgba(255,255,255,.08)"/>
+
+            <text x="780" y="238" fill="#211" font-size="34" font-weight="900">২৯৮</text>
+            <text x="780" y="272" fill="#e2b0a9" font-size="28" font-weight="900">খাগড়াছড়ি</text>
+
+            <path d="M0 0h1200v70c-205 28-345 15-511-13C495 25 314 62 0 26z" fill="rgba(0,0,0,.10)"/>
+            <path d="M0 560V430c185-47 355-30 514-5 211 34 392-1 686-42v177z" fill="rgba(0,0,0,.12)"/>
+          </svg>
+
+          <div class="hero-overlay"></div>
+
+          <div class="hero-actions">
+            <button class="hero-action-btn bookmark" title="Save"><i class="bi bi-bookmark"></i></button>
+            <button class="hero-action-btn" id="shareHero" title="Share"><i class="bi bi-share"></i></button>
+          </div>
+
+          <article class="hero-caption">
+            <div class="category-mini">ঘটনা—অঘটন</div>
+            <h1 class="hero-title">রক্তক্ষয়ী পাহাড়ি সংঘাত: অধিগ্রহণ আর চাঁদার জালে বন্দি হচ্ছে মানুষ</h1>
+            <p class="hero-desc">
+              পাহাড়ি অঞ্চলের জমি অধিগ্রহণ, নিরাপত্তা শঙ্কা ও রাজনৈতিক প্রভাবের জটিল সমীকরণে সাধারণ মানুষের জীবনযাত্রা ক্রমেই অনিশ্চিত হয়ে উঠছে।
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOP GRID ================= -->
+    <section class="page-container after-hero top-grid reveal">
+      <div class="row g-4" id="topGrid"></div>
+    </section>
+
+    <!-- ================= MAIN SECTIONS ================= -->
+    <section class="page-container section-block reveal">
+      <div class="three-col-layout" id="threeMain"></div>
+    </section>
+
+    <div id="allSections"></div>
+
+    <!-- ================= RECENT ================= -->
+    <section class="page-container section-block reveal" id="recent">
+      <h2 class="section-title">সাম্প্রতিক</h2>
+      <div class="recent-grid" id="recentGrid"></div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="page-container">
+      <div class="brand-logo">
+        <span class="brand-n">N</span>
+        <span>নবোদয়</span>
+      </div>
+
+      <div class="footer-title">NoboDoy | Analytical Digital News Media in Bangladesh</div>
+
+      <div class="socials">
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-chat-dots"></i></a>
+      </div>
+
+      <div class="footer-line"></div>
+
+      <p><strong>Publisher & Editor</strong></p>
+      <p>Shahidul Islam Ripon</p>
+      <p>XiC Point (L–10), Kha–213/2, Bir Uttam Rafiqul Islam Sarani, Middle Badda, Dhaka–1212, Bangladesh.</p>
+      <p>Phone: +8801844 224434 WhatsApp: +8801844 224434</p>
+      <p>news@nobodoy.com | hello@nobodoy.com</p>
+      <p>About Us &nbsp;&nbsp; Contact</p>
+      <p class="copyright">© 2026 NoboDoy.com</p>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="liveToast" class="toast text-bg-dark border-0">
+      <div class="toast-body text-center fw-bold" id="toastText">Done</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const titles = [
+      "চার ধর্ষণ মামলায় ৩ জনের ফাঁসির রায়, কাউন্সিলরের মৃত্যুদণ্ড",
+      "পে স্কেলে নতুন নিয়ম, বেশি সুবিধা পেতে পারবেন নিম্ন গ্রেড",
+      "পাহাড়জুড়ে চিচারিত ‘সতর্কতা’ আছে, থামছে না মৃত্যুর মিছিল",
+      "বাংলাদেশ থেকে প্রতিবেশী দেশে আনলিমিটেড ইন্টারনেট দেবে স্টারলিংক",
+      "বাংলা কিউআর ব্যবহারে গ্রাহকের খরচ কি বাড়বে?",
+      "রাষ্ট্রায়ত্ত ৪৪ শিল্পপ্রতিষ্ঠানে বেসরকারি বিনিয়োগের সুযোগ",
+      "বিশ্বের সবচেয়ে অদ্ভুত যত পেশা",
+      "এআই এজেন্টের স্বাধীন হামলা, ডেটা ধ্বংস করে মুক্তিপণ দাবি"
+    ];
+
+    const sections = [
+      {
+        id: "geo",
+        heading: "ভূরাজনীতি",
+        lead: "পানি কূটনীতিতে শিল্পকে যে বার্তা দিচ্ছে ঢাকা",
+        desc: "আঞ্চলিক বাণিজ্য, নদী-সম্পদ এবং নিরাপত্তা জোটের প্রশ্নে নতুন করে আলোচনায় এসেছে দক্ষিণ এশিয়ার ভূরাজনীতি।",
+        list: [
+          "দেখা যাচ্ছে ইতিহাসের জটিলতা, পারমাণবিক ইস্যুতে অপারগতা",
+          "তিস্তা প্রকল্পে চীনের আগ্রহ, বড় বাধা কি ভারত?",
+          "প্রধানমন্ত্রীর চীন সফরকে যেভাবে দেখছে ভারতীয় মিডিয়া",
+          "যে চার স্বার্থ দাঁড়িয়ে বাংলাদেশ-চীন সম্পর্কের সামনে"
+        ]
+      },
+      {
+        id: "alert",
+        heading: "সতর্ককথন",
+        lead: "অটোমেশনের প্রভাবে কর্মহীন হওয়ার শঙ্কায় ৬০ শতাংশ",
+        desc: "কারখানা, অফিস ও সেবা খাতে অটোমেশন দ্রুত বাড়ছে। গবেষকদের মতে দক্ষতা উন্নয়ন এখন সবচেয়ে জরুরি।",
+        list: [
+          "সম্পদের পাহাড় গড়ছে ধনীরা, বাড়ছে মধ্যবিত্তের হাহাকার",
+          "চার বছরেও টাকার মান কমলো ৪২ শতাংশ",
+          "দেশে বজ্রপাত কম, তবু মৃত্যু কেন বেশি?",
+          "উচ্চশিক্ষা কি তবে বেকারের বড় ঝুঁকি?"
+        ]
+      },
+      {
+        id: "follow",
+        heading: "ফলোআপ",
+        lead: "বাংলা কিউআর ব্যবহারে গ্রাহকের খরচ কি বাড়বে?",
+        desc: "ক্যাশলেস পেমেন্টে সুবিধা বাড়লেও সার্ভিস চার্জ, নিরাপত্তা ও গ্রাহক সচেতনতা নিয়ে নতুন প্রশ্ন তৈরি হয়েছে।",
+        list: [
+          "হেলি আটিলারি হামলার ১০ বছর: যে ক্ষত এখনো বহন করছে বাংলাদেশ",
+          "ভূমিকম্পের পূর্বাভাস মুঠোফোনে, কীভাবে সম্ভব?",
+          "নাগরিক সেবায় ডিজিটাল পদ্ধতি কতটা কার্যকর",
+          "ডেটা সুরক্ষায় নতুন নীতিমালা আসছে"
+        ]
+      },
+      {
+        id: "innovation",
+        heading: "ইনোভেশন ৪.০",
+        lead: "পলিথিন থেকে আসবাব, অর্থনীতিতে নতুন সম্ভাবনা",
+        desc: "পরিবেশ সুরক্ষা ও সার্কুলার ইকোনমির ধারণাকে কাজে লাগিয়ে বর্জ্য থেকে তৈরি হচ্ছে নতুন পণ্য।",
+        list: [
+          "শৈবাল থেকে ঔষধের কাঁচামাল, বড় সাফল্য বাংলাদেশের",
+          "গবেষকদের জন্য আসছে চ্যাটজিপিটি ফর সায়েন্স",
+          "কৃষিতে ড্রোন ব্যবহারে বদলাচ্ছে মাঠপর্যায়ের কাজ",
+          "স্টার্টআপে বিনিয়োগে তরুণদের আগ্রহ"
+        ]
+      },
+      {
+        id: "big",
+        heading: "বড় খবর",
+        lead: "এআই এজেন্টের স্বাধীন হামলা, ডেটা ধ্বংস করে মুক্তিপণ দাবি",
+        desc: "সাইবার নিরাপত্তা বিশেষজ্ঞদের মতে, স্বয়ংক্রিয় আক্রমণের ঝুঁকি এখন করপোরেট ও সরকারি ব্যবস্থায় বড় উদ্বেগ।",
+        list: [
+          "পে স্কেলে নতুন নিয়ম, বেশি সুবিধা পেতে পারবেন নিম্ন গ্রেড",
+          "পাহাড়জুড়ে চিচারিত সতর্কতা, থামছে না মৃত্যুর মিছিল",
+          "কর ফাঁকি নিয়ে সক্রিয় প্রতারক চক্র",
+          "ধেয়ে আসছে শক্তিশালী সুপার টাইফুন"
+        ]
+      },
+      {
+        id: "sports",
+        heading: "স্পোর্টেইনমেন্ট",
+        lead: "শেষ গোলেই শেষ ব্রাজিলের হেক্সা মিশন",
+        desc: "টানটান উত্তেজনার ম্যাচে শেষ মুহূর্তের ভুলে ভেঙে গেল সমর্থকদের স্বপ্ন। বিশ্লেষণে উঠে আসছে কৌশলগত দুর্বলতা।",
+        list: [
+          "রেড অ্যালার্ট থেকে বেঁচে কোয়ার্টার ফাইনালে আর্জেন্টিনা",
+          "ক্রিকেট টুর্নির রেকর্ড গড়ল সেপ্টেম্বরে মুখোমুখি ভারত",
+          "কেপ ভার্দে-কুরাসাও পারলে বাংলাদেশ কেন নয়?",
+          "সেমিফাইনালে দেখা হতে পারে ব্রাজিল-আর্জেন্টিনার"
+        ]
+      },
+      {
+        id: "special",
+        heading: "নবোদয় বিশেষ",
+        lead: "রেকর্ড রেমিট্যান্সের আড়ালে জনশক্তি রপ্তানির সংকট",
+        desc: "বিদেশে শ্রমবাজার সম্প্রসারণের পাশাপাশি দক্ষতা, ভাষা ও নিরাপদ অভিবাসনকে গুরুত্ব দেওয়ার তাগিদ বিশেষজ্ঞদের।",
+        list: [
+          "আদালতের রক্ষায় দৃঢ়তা: নতুন আইনে খর্ব হচ্ছে ক্ষমতা",
+          "পুলিশ দুর্বল হলে লাভটা কার?",
+          "নগর নিরাপত্তায় স্থানীয় উদ্যোগ কতটা কার্যকর",
+          "শ্রমের গর্ভফুল থেকে বার্ধক্যেরোধী ইনজেকশন"
+        ]
+      },
+      {
+        id: "worldmedia",
+        heading: "বিশ্ব মিডিয়ায় বাংলাদেশ",
+        lead: "তিস্তা মহাপরিকল্পনা বাস্তবায়নে প্রধানমন্ত্রীর দৃঢ় সিদ্ধান্ত",
+        desc: "আঞ্চলিক পানি ব্যবস্থাপনা ও কূটনৈতিক ভারসাম্য নিয়ে আন্তর্জাতিক গণমাধ্যমে বাংলাদেশ নতুনভাবে আলোচিত।",
+        list: [
+          "বিশ্বজুড়ে আলোচনায় ভারত-বাংলাদেশের কূটনৈতিক টানাপোড়েন",
+          "নেপাল থেকে বাড়তি বিদ্যুৎ পাচ্ছে না বাংলাদেশ",
+          "বিনিয়োগ পরিবেশ নিয়ে বিদেশি সংবাদমাধ্যমের বিশ্লেষণ",
+          "বাংলাদেশের শ্রমবাজার নিয়ে আন্তর্জাতিক প্রতিবেদন"
+        ]
+      },
+      {
+        id: "event",
+        heading: "ঘটনা-অঘটন",
+        lead: "রক্তক্ষয়ী পাহাড়ি সংঘাত: অধিগ্রহণ আর চাঁদার জালে বন্দি মানুষ",
+        desc: "স্থানীয় মানুষ, আইনশৃঙ্খলা বাহিনী ও প্রশাসনের ত্রিমুখী অবস্থানে পাহাড়ি জনপদের সংকট আরও জটিল হচ্ছে।",
+        list: [
+          "চার ধর্ষণ মামলায় ৩ জনের ফাঁসির রায়",
+          "হাম-উপসর্গে আরও ৭ শিশুর প্রাণহানি",
+          "ঢুমই সড়কে ঝরল ৮৬৮ প্রাণ",
+          "যেসব মৃত্যুতে ফাঁকি দিচ্ছে দুই ক্ষুদ্র প্রাণী"
+        ]
+      },
+      {
+        id: "agri",
+        heading: "কৃষি-বাণিজ্য",
+        lead: "রাষ্ট্রায়ত্ত ৪৪ শিল্পপ্রতিষ্ঠানে বেসরকারি বিনিয়োগের সুযোগ",
+        desc: "অর্থনৈতিক প্রবৃদ্ধি বাড়াতে শিল্পখাতে অংশীদারিত্ব, ব্যবস্থাপনা সংস্কার ও নতুন বিনিয়োগ পরিকল্পনা নেওয়া হচ্ছে।",
+        list: [
+          "এক সপ্তাহেই বন্ধ ১৩ পোশাক কারখানা, কর্মহীন হাজারো শ্রমিক",
+          "পানির ভাষা বদলে সংকটে ইলিশের প্রজনন",
+          "শত বিলিয়ন ডলারের বৈশ্বিক অর্থনীতির নতুন দিগন্ত",
+          "খেলাপি ঋণ আদায়ে সুদ মওকুফ, কারা পাচ্ছেন সুবিধা?"
+        ]
+      },
+      {
+        id: "opinion",
+        heading: "মুক্তচিন্তা",
+        lead: "শ্রীলঙ্কা ঘুরে দাঁড়াল, এশিয়ার গেল ভিয়েতনাম, কোন পথে বাংলাদেশ?",
+        desc: "অর্থনীতি, শিক্ষা, শ্রমবাজার ও রপ্তানি বৈচিত্র্যের পথ ধরে দক্ষিণ এশিয়ার অভিজ্ঞতা থেকে শিক্ষা নিতে পারে বাংলাদেশ।",
+        list: [
+          "লাখো পরীক্ষার্থী, তবু শূন্য হাজারো পদ",
+          "ট্রিলিয়ন ডলারের বিনিয়োগ কেন ঝুঁকির মুখে?",
+          "নতুন শিক্ষানীতি নিয়ে বিতর্ক",
+          "সামাজিক আস্থাহীনতা কাটাতে কী প্রয়োজন"
+        ]
+      },
+      {
+        id: "fact",
+        heading: "হাইফাই এন ফ্যাক্ট",
+        lead: "ফুটবলের উন্মাদনায় বাড়ছে অনলাইন বেটিং",
+        desc: "ডিজিটাল পেমেন্ট, গোপন অ্যাপ ও সামাজিক যোগাযোগমাধ্যমের মাধ্যমে অনলাইন বেটিং দ্রুত ছড়িয়ে পড়ছে।",
+        list: [
+          "বুড়িগঙ্গা নদে ৩ লাশ, যা জানা গেল",
+          "পটভূমির ছবিতে পুরোনো ভিডিও নতুন দাবি",
+          "ভুয়া চিকিৎসা পরামর্শ কীভাবে ছড়ায়",
+          "সাইবার প্রতারণায় সতর্ক থাকার উপায়"
+        ]
+      },
+      {
+        id: "feature",
+        heading: "ফিচার",
+        lead: "বিশ্বের সবচেয়ে অদ্ভুত যত পেশা",
+        desc: "পৃথিবীর নানা প্রান্তে এমন কিছু পেশা আছে, যা শুনলে বিস্মিত হতেই হয়। তবু এসব কাজেই জীবিকা চলে অনেকের।",
+        list: [
+          "দুই পরমাণু বোমা থেকেও বেঁচে ফেরা একমাত্র ব্যক্তি",
+          "৫ জুলাই: আজকের এই দিনে",
+          "ইতিহাস বদলে দেওয়া কিছু ছোট সিদ্ধান্ত",
+          "মানচিত্রে হারিয়ে যাওয়া শহরের গল্প"
+        ]
+      }
+    ];
+
+    const colors = [
+      ["#8a3f3f","#c81e2d"], ["#d97706","#facc15"], ["#374151","#111827"], ["#0369a1","#06b6d4"],
+      ["#15803d","#86efac"], ["#475569","#93c5fd"], ["#7c3aed","#c084fc"], ["#be123c","#fb7185"],
+      ["#0f766e","#2dd4bf"], ["#b45309","#fed7aa"], ["#1d4ed8","#60a5fa"], ["#6d28d9","#a78bfa"]
+    ];
+
+    function art(i, label = "") {
+      const c = colors[i % colors.length];
+      const safe = label.slice(0, 16);
+      const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="${c[0]}" offset="0"/>
+            <stop stop-color="${c[1]}" offset="1"/>
+          </linearGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+        <rect width="800" height="450" rx="26" fill="url(#g)"/>
+        <circle cx="680" cy="90" r="110" fill="rgba(255,255,255,.18)" filter="url(#blur)"/>
+        <circle cx="130" cy="350" r="135" fill="rgba(255,255,255,.13)" filter="url(#blur)"/>
+        <path d="M0 110 Q210 10 420 90 T800 70 V0 H0Z" fill="rgba(255,255,255,.13)"/>
+        <path d="M0 450V330 Q170 250 400 300 T800 250V450Z" fill="rgba(0,0,0,.12)"/>
+        <rect x="62" y="90" width="240" height="18" rx="9" fill="rgba(255,255,255,.35)"/>
+        <rect x="62" y="126" width="330" height="18" rx="9" fill="rgba(255,255,255,.25)"/>
+        <rect x="62" y="162" width="190" height="18" rx="9" fill="rgba(255,255,255,.25)"/>
+        <text x="62" y="375" fill="rgba(255,255,255,.92)" font-size="34" font-weight="900" font-family="serif">${safe}</text>
+      </svg>`;
+      return `background-image:url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+    }
+
+    function card(title, i) {
+      return `
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="#" class="news-card">
+            <div class="thumb" style='${art(i, title)}'></div>
+            <h3 class="card-title-sm">${title}</h3>
+          </a>
+        </div>`;
+    }
+
+    function leadColumn(section, index) {
+      return `
+        <div class="col-block reveal" id="${section.id}">
+          <h2 class="column-section-title">${section.heading}</h2>
+          <a href="#" class="lead-card">
+            <div class="lead-thumb" style='${art(index, section.heading)}'></div>
+            <h3 class="lead-title">
+              <button class="bookmark" type="button"><i class="bi bi-bookmark"></i></button>
+              ${section.lead}
+            </h3>
+            <div class="meta"><i class="bi bi-clock"></i> ২ ঘণ্টা আগে</div>
+            <p class="lead-desc">${section.desc}</p>
+          </a>
+          <div class="small-list">
+            ${section.list.map((t, j) => `
+              <a class="small-item" href="#">
+                <div class="small-thumb" style='${art(index + j + 2, t)}'></div>
+                <p class="small-title">${t}</p>
+              </a>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+
+    function wideSection(section, index) {
+      return `
+      <section class="page-container section-block reveal" id="${section.id}">
+        <h2 class="section-title">${section.heading}</h2>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <a class="wide-card" href="#">
+              <div class="wide-thumb" style='${art(index, section.heading)}'></div>
+              <h3 class="wide-title">
+                <button class="bookmark" type="button"><i class="bi bi-bookmark"></i></button>
+                ${section.lead}
+              </h3>
+              <div class="meta"><i class="bi bi-eye"></i> ১২.৪K পাঠক</div>
+              <p class="wide-desc">${section.desc}</p>
+            </a>
+          </div>
+          <div class="col-lg-4">
+            <a class="wide-card" href="#">
+              <div class="wide-thumb" style='${art(index + 1, section.list[0])}'></div>
+              <h3 class="wide-title">${section.list[0]}</h3>
+              <div class="meta"><i class="bi bi-clock"></i> ১ ঘণ্টা আগে</div>
+              <p class="wide-desc">${section.desc}</p>
+            </a>
+          </div>
+          <div class="col-lg-4">
+            <a class="wide-card" href="#">
+              <div class="wide-thumb" style='${art(index + 2, section.list[1])}'></div>
+              <h3 class="wide-title">${section.list[1]}</h3>
+              <div class="meta"><i class="bi bi-chat-left-text"></i> বিশ্লেষণ</div>
+              <p class="wide-desc">${section.desc}</p>
+            </a>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    const allSearchTitles = [];
+
+    function render() {
+      document.getElementById("topGrid").innerHTML = titles.map(card).join("");
+      allSearchTitles.push(...titles);
+
+      document.getElementById("threeMain").innerHTML = sections.slice(0,3).map(leadColumn).join("");
+      sections.slice(0,3).forEach(s => allSearchTitles.push(s.lead, ...s.list));
+
+      document.getElementById("allSections").innerHTML =
+        sections.slice(3).map((s, i) => {
+          allSearchTitles.push(s.lead, ...s.list);
+          return wideSection(s, i + 10);
+        }).join("");
+
+      document.getElementById("recentGrid").innerHTML =
+        allSearchTitles.slice(0, 15).map((t, i) => `
+          <a href="#" class="recent-item">
+            <div class="recent-thumb" style='${art(i, t)}'></div>
+            <h4 class="recent-title">${t}</h4>
+          </a>
+        `).join("");
+    }
+
+    function revealOnScroll() {
+      const els = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add("show");
+        });
+      }, { threshold: .08 });
+      els.forEach(el => io.observe(el));
+    }
+
+    function toast(msg) {
+      document.getElementById("toastText").textContent = msg;
+      new bootstrap.Toast(document.getElementById("liveToast")).show();
+    }
+
+    function setupInteractions() {
+      let scale = 1;
+      const body = document.body;
+
+      document.getElementById("fontPlus").onclick = () => {
+        scale = Math.min(1.16, scale + .04);
+        document.documentElement.style.setProperty("--font-scale", scale);
+        toast("ফন্ট বড় করা হয়েছে");
+      };
+
+      document.getElementById("fontMinus").onclick = () => {
+        scale = Math.max(.9, scale - .04);
+        document.documentElement.style.setProperty("--font-scale", scale);
+        toast("ফন্ট ছোট করা হয়েছে");
+      };
+
+      document.getElementById("themeToggle").onclick = () => {
+        const current = body.getAttribute("data-theme");
+        body.setAttribute("data-theme", current === "dark" ? "light" : "dark");
+        toast(current === "dark" ? "লাইট মোড চালু" : "ডার্ক মোড চালু");
+      };
+
+      document.getElementById("goTop").onclick = () => window.scrollTo({top:0, behavior:"smooth"});
+
+      document.querySelectorAll(".bookmark").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          btn.classList.toggle("active");
+          btn.innerHTML = btn.classList.contains("active")
+            ? '<i class="bi bi-bookmark-fill"></i>'
+            : '<i class="bi bi-bookmark"></i>';
+          toast(btn.classList.contains("active") ? "বুকমার্ক করা হয়েছে" : "বুকমার্ক সরানো হয়েছে");
+        });
+      });
+
+      async function copy() {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          toast("লিংক কপি হয়েছে");
+        } catch {
+          toast("কপি করা যায়নি");
+        }
+      }
+
+      document.getElementById("copyLink").onclick = copy;
+      document.getElementById("shareHero").onclick = copy;
+
+      const searchOverlay = document.getElementById("searchOverlay");
+      const globalSearch = document.getElementById("globalSearch");
+      const searchResults = document.getElementById("searchResults");
+
+      function openSearch() {
+        searchOverlay.classList.add("show");
+        setTimeout(() => globalSearch.focus(), 120);
+        renderSearch("");
+      }
+
+      function closeSearch() {
+        searchOverlay.classList.remove("show");
+      }
+
+      document.getElementById("openSearch").onclick = openSearch;
+      document.getElementById("openSearchFloat").onclick = openSearch;
+      document.getElementById("closeSearch").onclick = closeSearch;
+
+      searchOverlay.addEventListener("click", e => {
+        if (e.target === searchOverlay) closeSearch();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeSearch();
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openSearch();
+        }
+      });
+
+      function renderSearch(q) {
+        const found = allSearchTitles
+          .filter(t => t.toLowerCase().includes(q.toLowerCase()))
+          .slice(0, 18);
+
+        searchResults.innerHTML = found.length
+          ? found.map(t => `<a href="#" class="search-result-item">${t}</a>`).join("")
+          : `<p class="text-muted m-0 py-3">কোনো ফলাফল পাওয়া যায়নি</p>`;
+      }
+
+      globalSearch.addEventListener("input", e => renderSearch(e.target.value));
+
+      document.getElementById("sideSearch").addEventListener("input", e => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll("#sideMenuList li").forEach(li => {
+          li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+      });
+    }
+
+    render();
+    revealOnScroll();
+    setupInteractions();
+  </script>
+</body>
+</html>
+
+
